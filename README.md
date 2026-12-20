@@ -1,29 +1,33 @@
-# course
+# Course — Django Learning Project
 
-# Local Environment
+A Django course/learning project — project `gotolearing` (as named in settings) with a `courses` app and uploaded `files/`.
 
-# Install
-1 Create Virtual environment
+## Tech
 
- virtualenv venv
- 
- Or
- 
- pipenv shell
- 
-2 Active Virtualenv
+Python · Django (via Pipenv) · SQLite · HTML templates + static files
 
- source venv/bin/active
-pipenv shell auto active
+## Run locally
 
+```bash
+pipenv install
+pipenv shell
 
-# Run
+python manage.py migrate
+python manage.py runserver      # http://127.0.0.1:8000/
+```
 
-1. With the venv active it, execute: 
- python manage.py collectstatic
+Optional: `python manage.py createsuperuser` for `/admin/`, and `python manage.py collectstatic` before deploying static files.
 
-2. Create initial database:
- python manage.py migrate
- 
-3. Runs server:
- python manage.py runserver
+## Project structure
+
+```
+gotolearing/   Project settings and root URLs
+courses/       Courses app
+files/         Uploaded/media files
+db.sqlite3     Local SQLite database
+manage.py      Django CLI entrypoint
+```
+
+## License
+
+Personal project — all rights reserved.
